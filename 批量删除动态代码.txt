@@ -1,0 +1,25 @@
+const delBtnElement = '#page-dynamic > div.col-1 > div > div.bili-dyn-list__items > div > div > div > div.bili-dyn-item__header > div.bili-dyn-item__more > div > div > div.bili-dyn-more__menu > div:nth-child(2)'
+const confirmBtnEliment = 'body > div.bili-modal__wrap > div.bili-modal > div.bili-modal__footer > button.bili-modal__button.confirm'
+
+var elements = $(delBtnElement);
+
+if (elements.length == 0) {
+    throw '当前页面没有可删除的动态';
+}
+
+$(delBtnElement).each(
+    function () {
+        let text = $(this)[0].innerText;
+        if (text.indexOf('删除') != -1) {
+            $(this).click();
+        }
+    }
+)
+
+await new Promise(r => setTimeout(r, 1000));
+
+for (let i = 0; i < elements.length; i++) {
+    $(confirmBtnEliment).click();
+}
+
+location.reload();
